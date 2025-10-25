@@ -1,12 +1,3 @@
-# Smart Student Timesheet (Angular)
-
-Minimal Angular project scaffold implementing:
-- Postman mock API consumption
-- Facade pattern (StudentFacade)
-- Strategy pattern for data layer (Mock vs HTTP)
-- Lazy-loaded StudentModule
-- Components without direct HTTP calls
-
 ## Run
 1. `npm install`
 2. `ng serve`
