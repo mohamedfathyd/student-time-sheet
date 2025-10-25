@@ -1,0 +1,17 @@
+.current { 
+    background: #dff0d8; 
+}
+.next { 
+    background: #fcf8e3; 
+}
+.note{
+    .danger{
+    color: red;
+}
+.active{
+    color: green;
+}
+    position:absolute;
+    bottom: 0;
+    margin-bottom: 8px;
+}

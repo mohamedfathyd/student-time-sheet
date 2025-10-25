@@ -1,0 +1,37 @@
+<div>
+  <form [formGroup]="form" (ngSubmit)="search()" class="mb-4">
+    <label for="id">Student ID</label>
+    <input id="id" formControlName="id" />
+    <button type="submit">Get Schedule</button>
+  </form>
+
+  <div *ngIf="viewData">
+    <h3>{{ viewData.response.student.name }} — {{ viewData.response.student.department }}</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Title</th>
+          <th>Room</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of viewData.response.classes"
+            [ngClass]="{ current: isCurrent(c.id), next: isNext(c.id) }">
+          <td>{{ c.start | date: 'shortTime' }} — {{ c.end | date: 'shortTime' }}</td>
+          <td>{{ c.title }}</td>
+          <td>{{ c.room }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="viewData.currentClass"><strong>Current class:</strong> {{ viewData.currentClass.title }}</div>
+    <div *ngIf="!viewData.currentClass && viewData.nextClass">
+      <strong>Next class:</strong> {{ viewData.nextClass.title }} at {{ viewData.nextClass.start | date:'shortTime' }}
+    </div>
+  </div>
+
+ <div class="note">
+   <span class="danger">Note</span> : studentID example from mockup  ( <span class="active">S1001</span> )
+ </div>
+</div>
